@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #100d16;
+    color: #f4f1ea;
+  }
+}
+
+.tf-bg {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(234, 88, 12, 0.16), transparent 38%),
+    radial-gradient(circle at 86% 10%, rgba(129, 140, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 52% 92%, rgba(245, 158, 11, 0.12), transparent 44%),
+    linear-gradient(155deg, #100d16 0%, #171321 48%, #0e101c 100%);
+}
+
+.tf-card {
+  @apply rounded-2xl border border-amber-200/15 bg-[#1b1726]/75 shadow-xl shadow-black/35 backdrop-blur-md;
+}
+
+.tf-input {
+  @apply w-full rounded-xl border border-amber-200/20 bg-[#110e18]/85 px-3.5 py-2.5 text-sm text-amber-50 placeholder-slate-400 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/25;
+}
+
+.tf-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-orange-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.tf-btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-amber-50 transition hover:border-orange-400/60 hover:bg-white/10 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.tf-btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-50;
+}
+
+@keyframes tf-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.tf-flow-line {
+  animation: tf-flow 1.2s linear infinite;
+}
+
+@keyframes tf-holo-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(8deg);
+  }
+}
+
+@keyframes tf-holo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tf-holo-float {
+  animation: tf-holo-float 9s ease-in-out infinite;
+}
+
+.tf-holo-float-slow {
+  animation: tf-holo-float 13s ease-in-out infinite reverse;
+}
+
+.tf-holo-spin {
+  animation: tf-holo-spin 34s linear infinite;
+  transform-origin: center;
+}
+
+.tf-holo-spin-rev {
+  animation: tf-holo-spin 42s linear infinite reverse;
+  transform-origin: center;
+}
