@@ -136,6 +136,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="TraceForge IND06 Backend", version="1.0.0", lifespan=lifespan)
+from fastapi.middleware.gzip import GZipMiddleware
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.add_middleware(
     CORSMiddleware, allow_origins=["http://localhost:5173", "*"],
     allow_credentials=True, allow_methods=["*"], allow_headers=["*"]
